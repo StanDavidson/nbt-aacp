@@ -84,12 +84,11 @@ and `nbt_reset` do not count; resetting the head unit by hand within 2 minutes o
 run 2 minutes, this check is over for that version: later short starts (the car woken by a door and asleep again)
 do not count. Installing into the slot starts the check again.
 
-If iDrive does not come up properly, a **USB stick** (FAT32) switches this project off without a laptop: put a file
-named `disable_aacp.txt` at its root (its content does not matter; Windows Explorer, when it hides extensions, shows it
-as `disable_aacp`), plug the stick into the car's USB port and restart iDrive. While the stick is in, nothing of this
-project is loaded (no page, no service), whatever else is set. The stick is only looked at, never written to. Take it
-out and restart: everything is as before. Not tried in the car yet: whether the NBT has mounted the stick
-(`/fs/usb0`) by the time iDrive loads the plugin.
+If iDrive does not come up properly, let it restart: a new version that doesn't get through its first 2 minutes isn't
+started again (above). A USB stick with `disable_aacp.txt` does **not** switch this project off: the car hasn't mounted
+the stick yet when the loader looks for it ([docs/CAR_INPUTS.md](../docs/CAR_INPUTS.md)). While iDrive works, remove it
+with **Settings > System > Uninstall** in the car or an uninstall stick (**Uninstall** in USB mode); otherwise
+**Uninstall** over the network cable, which needs SSH.
 
 ## What is written to the NBT
 
